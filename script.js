@@ -119,75 +119,35 @@ window.addEventListener("scroll", () => {
 // COUNTER
 // ==========================
 
-// ==========================
-// COUNTER ON SCROLL
-// ==========================
+const counters=document.querySelectorAll(".counter");
 
-const statsSection = document.querySelector(".stats");
-const counters = document.querySelectorAll(".counter");
+const speed=150;
 
-let counterStarted = false;
+counters.forEach(counter=>{
 
-const counterObserver = new IntersectionObserver((entries) => {
+const update=()=>{
 
-    if (entries[0].isIntersecting && !counterStarted) {
+const target=+counter.getAttribute("data-target");
 
-        counterStarted = true;
+const count=+counter.innerText;
 
-        counters.forEach(counter => {
+const inc=target/speed;
 
-            const target = parseInt(counter.dataset.target);
+if(count<target){
 
-            const suffix = counter.dataset.suffix || "";
+counter.innerText=Math.ceil(count+inc);
 
-            let count = 0;
+setTimeout(update,10);
 
-            const increment = Math.max(1, target / 100);
+}else{
 
-            function updateCounter() {
+counter.innerText=target;
 
-                count += increment;
+}
 
-                if (count < target) {
+};
 
-                    counter.innerHTML = Math.ceil(count) + suffix;
-
-                    requestAnimationFrame(updateCounter);
-
-                } else {
-
-                    counter.innerHTML = target + suffix;
-
-                }
-
-            }
-
-            updateCounter();
-
-        });
-
-    }
-
-}, {
-    threshold: 0.4
-});
-
-counterObserver.observe(statsSection);
-
-document.querySelectorAll(".product-slider").forEach(slider=>{
-
-    const images = slider.querySelectorAll("img");
-    let current = 0;
-
-    setInterval(()=>{
-
-        images[current].classList.remove("active");
-
-        current = (current + 1) % images.length;
-
-        images[current].classList.add("active");
-
-    },3000);
+update();
 
 });
 
