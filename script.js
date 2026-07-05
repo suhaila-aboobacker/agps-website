@@ -1,155 +1,173 @@
-// ==========================
+// =========================================
 // MOBILE MENU
-// ==========================
+// =========================================
 
 const menuBtn = document.querySelector(".menu-btn");
 const navMenu = document.querySelector(".nav-menu");
 
 menuBtn.addEventListener("click", () => {
-
     navMenu.classList.toggle("active");
-
 });
 
 
-// ==========================
-// STICKY NAVBAR
-// ==========================
+// =========================================
+// STICKY NAVBAR + PREMIUM EFFECT
+// =========================================
 
 window.addEventListener("scroll", () => {
 
     const navbar = document.querySelector(".navbar");
-
-    if(window.scrollY > 100){
-
-        navbar.classList.add("sticky");
-
-    }else{
-
-        navbar.classList.remove("sticky");
-
-    }
-
-});
-
-
-// ==========================
-// HERO FADE EFFECT
-// ==========================
-
-window.addEventListener("scroll",()=>{
-
-    const hero=document.querySelector(".hero-content");
-
-    hero.style.opacity=1-window.scrollY/700;
-
-});
-
-window.addEventListener("scroll", function () {
-
     const header = document.querySelector("header");
-    const navbar = document.querySelector(".navbar");
 
-  // Setup smooth, premium transitions directly on your elements
-header.style.transition = "top 0.4s cubic-bezier(0.25, 1, 0.5, 1)";
-navbar.style.transition = "all 0.4s cubic-bezier(0.25, 1, 0.5, 1)";
-navbar.style.backdropFilter = "blur(0px)"; // Initialize blur
-navbar.style.webkitBackdropFilter = "blur(0px)";
+    // Sticky Class
+    if (window.scrollY > 40) {
+        navbar.classList.add("sticky");
+    } else {
+        navbar.classList.remove("sticky");
+    }
 
-if (window.scrollY > 40) {
-    // --- SCROLLED STATE (Industrial Gold Glow + Dark Translucency) ---
-    header.style.top = "0px";
-    navbar.style.height = "70px"; /* Slightly slimmer for a modern look */
-    
-    // Premium dark tint that lets background images peek through slightly
-    navbar.style.background = "rgba(15, 15, 15, 0.85)"; 
-    
-    // Modern Frosted Glass effect 
-    navbar.style.backdropFilter = "blur(12px)";
-    navbar.style.webkitBackdropFilter = "blur(12px)";
-    
-    // Industrial Metallic Gold Box Shadow (Deep, sharp, luxury glow)
-    navbar.style.boxShadow = "0px 4px 20px rgba(212, 175, 55, 0.15), 0px 1px 0px rgba(212, 175, 55, 0.3)";
-    
-} else {
-    // --- DEFAULT STATE (Fully Transparent at Top) ---
-    header.style.top = "45px";
-    navbar.style.height = "85px";
-    
-    // Completely transparent background so your hero image/video shines through
-    navbar.style.background = "rgba(0, 0, 0, 0)"; 
-    
-    // Remove blur and shadows when at the very top
-    navbar.style.backdropFilter = "blur(0px)";
-    navbar.style.webkitBackdropFilter = "blur(0px)";
-    navbar.style.boxShadow = "none";
-}
-// ==========================
-// MOBILE MENU
-// ==========================
+    // Premium Transition
+    header.style.transition = "top .4s cubic-bezier(.25,1,.5,1)";
+    navbar.style.transition = "all .4s cubic-bezier(.25,1,.5,1)";
 
-const menuBtn = document.querySelector(".menu-btn");
-const navMenu = document.querySelector(".nav-menu");
+    if (window.scrollY > 40) {
 
-menuBtn.addEventListener("click", () => {
-    navMenu.classList.toggle("active");
+        header.style.top = "0";
+
+        navbar.style.height = "70px";
+
+        navbar.style.background = "rgba(15,15,15,.88)";
+
+        navbar.style.backdropFilter = "blur(12px)";
+        navbar.style.webkitBackdropFilter = "blur(12px)";
+
+        navbar.style.boxShadow =
+            "0 4px 20px rgba(212,175,55,.15),0 1px 0 rgba(212,175,55,.3)";
+
+    } else {
+
+        header.style.top = "45px";
+
+        navbar.style.height = "85px";
+
+        navbar.style.background = "transparent";
+
+        navbar.style.backdropFilter = "blur(0px)";
+        navbar.style.webkitBackdropFilter = "blur(0px)";
+
+        navbar.style.boxShadow = "none";
+    }
+
 });
 
-// ==========================
-// NAVBAR
-// ==========================
+
+// =========================================
+// HERO FADE EFFECT
+// =========================================
+
+const hero = document.querySelector(".hero-content");
 
 window.addEventListener("scroll", () => {
 
-    const navbar = document.querySelector(".navbar");
+    if(hero){
 
-    if(window.scrollY > 40){
-
-        navbar.classList.add("sticky");
-
-    }else{
-
-        navbar.classList.remove("sticky");
+        hero.style.opacity = 1 - window.scrollY / 700;
 
     }
 
 });
 
-// ==========================
-// COUNTER
-// ==========================
 
-const counters=document.querySelectorAll(".counter");
+// =========================================
+// COUNTER (RUN ONLY ONCE)
+// =========================================
 
-const speed=150;
+const statsSection = document.querySelector(".stats");
+const counters = document.querySelectorAll(".counter");
 
-counters.forEach(counter=>{
+let counterStarted = false;
 
-const update=()=>{
+function startCounter() {
 
-const target=+counter.getAttribute("data-target");
+    if (counterStarted) return;
 
-const count=+counter.innerText;
+    counterStarted = true;
 
-const inc=target/speed;
+    counters.forEach(counter => {
 
-if(count<target){
+        const target = Number(counter.dataset.target);
 
-counter.innerText=Math.ceil(count+inc);
+        const suffix = counter.dataset.suffix || "";
 
-setTimeout(update,10);
+        let count = 0;
 
-}else{
+        const increment = target / 180;
 
-counter.innerText=target;
+        function updateCounter() {
+
+            count += increment;
+
+            if (count < target) {
+
+                counter.innerHTML = Math.ceil(count) + suffix;
+
+                setTimeout(updateCounter,20);
+
+            } else {
+
+                counter.innerHTML = target + suffix;
+
+            }
+
+        }
+
+        updateCounter();
+
+    });
 
 }
 
-};
+if(statsSection){
 
-update();
+    const observer = new IntersectionObserver((entries)=>{
 
-});
+        if(entries[0].isIntersecting){
 
+            startCounter();
+
+            observer.unobserve(statsSection);
+
+        }
+
+    },{
+
+        threshold:0.5
+
+    });
+
+    observer.observe(statsSection);
+
+}
+
+
+// =========================================
+// PRODUCT IMAGE SLIDER
+// =========================================
+
+document.querySelectorAll(".product-slider").forEach(slider=>{
+
+    const images = slider.querySelectorAll("img");
+
+    let current = 0;
+
+    setInterval(()=>{
+
+        images[current].classList.remove("active");
+
+        current = (current + 1) % images.length;
+
+        images[current].classList.add("active");
+
+    },2000);
 
 });
