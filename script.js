@@ -78,6 +78,7 @@ window.addEventListener("scroll", () => {
 });
 
 
+
 // =========================================
 // COUNTER (RUN ONLY ONCE)
 // =========================================
@@ -96,11 +97,9 @@ function startCounter() {
     counters.forEach(counter => {
 
         const target = Number(counter.dataset.target);
-
         const suffix = counter.dataset.suffix || "";
 
         let count = 0;
-
         const increment = target / 180;
 
         function updateCounter() {
@@ -111,7 +110,7 @@ function startCounter() {
 
                 counter.innerHTML = Math.ceil(count) + suffix;
 
-                setTimeout(updateCounter,20);
+                setTimeout(updateCounter, 10);
 
             } else {
 
@@ -127,24 +126,30 @@ function startCounter() {
 
 }
 
-if(statsSection){
+if (statsSection) {
 
-    const observer = new IntersectionObserver((entries)=>{
+    const observer = new IntersectionObserver((entries) => {
 
-        if(entries[0].isIntersecting){
+        entries.forEach(entry => {
 
-            startCounter();
+            if (entry.isIntersecting) {
 
-            observer.unobserve(statsSection);
+                startCounter();
 
-        }
+                observer.unobserve(entry.target);
 
-    },{
+            }
 
-        threshold:0.5
+        });
+
+    }, {
+
+        threshold: 0.15,
+        rootMargin: "0px 0px -50px 0px"
 
     });
 
+    // THIS WAS MISSING
     observer.observe(statsSection);
 
 }
