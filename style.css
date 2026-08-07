@@ -131,18 +131,6 @@ header{
     transition: all .35s ease;
 }
 
-/* .logo h2{
-
-font-family:'Bebas Neue',sans-serif;
-
-font-size:42px;
-
-letter-spacing:2px;
-
-color:#fff;
-
-} */
-
 .nav-menu{
 
 display:flex;
@@ -558,39 +546,6 @@ align-items:center;
 
 }
 
-@media(max-width:768px){
-
-.top-bar{
-
-display:none;
-
-}
-
-header{
-
-top:20px;
-
-}
-
-.hero h1{
-
-font-size:55px;
-
-}
-
-.hero-content{
-
-width:90%;
-
-}
-
-.quote-btn{
-
-display:none;
-
-}
-
-}
 /*=============================
 NAVBAR STICKY
 =============================*/
@@ -792,7 +747,7 @@ flex-direction:column;
 
 .logo h2{
 
-font-size:44px;
+ font-size:clamp(28px,4vw,58px);
 
 line-height:1;
 
@@ -801,14 +756,14 @@ letter-spacing:5px;
 }
 
 .logo span{
-
-font-size:11px;
-
+font-size:clamp(6px,1vw,13px);
 letter-spacing:6px;
-
-color:#E4B043;
-
-margin-top:-5px;
+font-family:'Inter',sans-serif;
+font-weight:800;
+letter-spacing:10px;
+color:#D4A637;
+text-transform:uppercase;
+opacity:.95;
 
 }
 
@@ -994,7 +949,6 @@ PREMIUM LOGO TEXT
 
 .logo h2{
     font-family:'Bebas Neue', sans-serif;
-    font-size:64px;
     line-height:.85;
     letter-spacing:5px;
     color:#ffffff;
@@ -1007,24 +961,7 @@ PREMIUM LOGO TEXT
         0 0 18px rgba(212,166,55,.18);
 }
 
-.logo span{
 
-    margin-top:6px;
-
-    font-family:'Inter',sans-serif;
-
-    /* font-size:25px; */
-
-    font-weight:600;
-
-    letter-spacing:10px;
-
-    color:#D4A637;
-
-    text-transform:uppercase;
-
-    opacity:.95;
-}
 
 .logo:hover .logo-icon{
     transform:rotate(-4deg) scale(1.06);
@@ -2997,6 +2934,7 @@ transform:scale(.8);
 
 @media (max-width:768px){
 
+
 .hero{
 
     min-height:100vh;
@@ -3009,17 +2947,6 @@ transform:scale(.8);
     background-size:115%;
     background-position:center top;
 }
-
-}
-
-/* =====================================================
-   MOBILE RESPONSIVE (768px)
-===================================================== */
-
-@media screen and (max-width:768px){
-
-/* HERO */
-
 .hero{
     min-height:auto;
     padding:160px 20px 100px;
@@ -3044,20 +2971,11 @@ transform:scale(.8);
 }
 
 .hero-background{
-    background:url("./assets/images/home_img.jpeg") no-repeat;
+    background:url("./assets/images/home_img.png") no-repeat;
     background-size:cover;
     background-position:70% center;
 }
 
-/* .overlay{
-    background:linear-gradient(
-        to bottom,
-        rgba(0,0,0,.20),
-        rgba(0,0,0,.45),
-        rgba(0,0,0,.75),
-        #000 100%
-    );
-} */
 
 .hero-tag{
     font-size:14px;
@@ -3085,13 +3003,7 @@ transform:scale(.8);
     margin:25px auto;
 }
 
-.hero-buttons{
-    display:flex;
-    flex-direction:column;
-    gap:15px;
-    width:100%;
-    align-items:center;
-}
+
 
 .hero-buttons a{
     width:240px;
@@ -3106,8 +3018,115 @@ transform:scale(.8);
     bottom:25px;
     transform:scale(.8);
 }
+.global-video{
+    height:60vh;
+}
+
+.video-content h2{
+    font-size:40px;
+}
+
+.video-content p{
+    font-size:16px;
+}
+
+.top-bar{
+
+display:none;
 
 }
+
+header{
+
+top:20px;
+
+}
+
+.hero h1{
+
+font-size:55px;
+
+}
+
+.hero-content{
+
+width:90%;
+
+}
+
+.quote-btn{
+
+display:none;
+
+}
+.hero-buttons{
+
+    display:flex;
+    flex-direction:column;
+    width:100%;
+    gap:15px;
+
+}
+
+.btn-gold,
+.btn-outline{
+
+    width:240px;
+    max-width:100%;
+
+    justify-content:center;
+
+    padding:16px 20px;
+
+    font-size:18px;
+
+}
+.logo{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    flex-shrink:0;
+}
+
+.logo-text{
+    display:flex;
+    flex-direction:column;
+}
+
+.logo h2{
+
+    font-size:30px;
+    letter-spacing:1px;
+    line-height:.9;
+
+}
+
+.logo span{
+
+    font-size:9px;
+    letter-spacing:3px;
+    white-space:nowrap;
+
+}
+.btn-quote{
+    display:none !important;
+}
+
+.menu-toggle{
+    display:flex;
+    margin-left:auto;
+}
+
+}
+
+
+
+
+
+/* =====================================================
+   MOBILE RESPONSIVE (768px)
+===================================================== */
+
 
 /* =====================================================
    SMALL MOBILE
@@ -3156,34 +3175,7 @@ transform:scale(.8);
 
 }
 
-/* MOBILE NAVBAR */
 
-/* .navbar{
-
-    height:70px;
-    padding:0 15px;
-
-} */
-
-/* .logo img{
-
-    width:45px;
-
-} */
-
-/* .logo h2{
-
-    font-size:38px;
-
-} */
-
-/* .logo span{
-
-    font-size:11px;
-    letter-spacing:4px;
-
-
-} */
 
 .info-box a{
     color:#bbb;
@@ -3250,42 +3242,4 @@ UAE - INDIA VIDEO SECTION
     font-size:20px;
     line-height:1.9;
     color:#ddd;
-}
-
-@media(max-width:768px){
-
-.global-video{
-    height:60vh;
-}
-
-.video-content h2{
-    font-size:40px;
-}
-
-.video-content p{
-    font-size:16px;
-}
-
-}
-@media(max-width:768px){
-
-.logo h2{
-
-    font-size:44px;
-
-    letter-spacing:3px;
-
-}
-
-.logo span{
-
-    font-size:40px;
-
-    letter-spacing:5px;
-
-}
-
-}
-.logo-text h2{
-    font-size: 55px;
 }
